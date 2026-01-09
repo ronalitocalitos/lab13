@@ -19,3 +19,43 @@ int main(){
     cout << "Min = " << B[5];
     return 0;
 }
+void stat(const double A[],int N,double B[]){
+    double sum = 0;
+    double x = 0;
+    double Px = 1;
+    double h = 0;
+    B[4] = A[0];
+    B[5] = A[0];
+    for(int i = 0; i < N; i++){
+         sum += A[i];
+    }
+    B[0] = sum/N;
+    for(int i = 0; i < N; i++){
+         x += pow((A[i] - B[0]),2);
+    }
+    B[1] = sqrt(x/N);
+    for(int i = 0; i < N; i++){
+         Px *= A[i];
+    }
+    B[2] = pow(Px,1.0/N);
+    for(int i = 0; i < N; i++){
+         h += 1.0/A[i];
+    }
+    B[3] = N/h;
+    for(int i = 0; i < N; i++){
+         if(A[i] > B[4]) B[4] = A[i];
+         if(A[i] < B[5]) B[5] = A[i];
+        
+    }
+
+    
+        
+
+
+
+
+
+
+    
+}
+
